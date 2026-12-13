@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia de entrega: site da Próximo Destino Viagens</title>
+<meta name="claude:search" content="Guia passo a passo para entregar um site a um cliente: hospedagem na Hostinger, painel, domínio, e-mail profissional, aviso de orçamento, Google, backup, contas no nome do cliente, treinamento e checklist final. Página em tema escuro azul-marinho com luz ciano, etapas numeradas, tabelas de custos e listas para marcar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: próxima e direta, primeira pessoa (design system marcos.)
+   IDEA: um roteiro de entrega como um mapa noturno: cada etapa acende quando é concluída
+   PICTURE: hero com partículas de luz e o progresso da entrega em destaque
+   COLOUR and TYPE: tokens marcos. (azul-marinho, ciano, violeta pontual); Sora + Inter
+   LAYOUT: header translúcido, índice de etapas fixo à esquerda no computador, seções em cards */
+:root{--background:oklch(16% .03 268);--foreground:oklch(96% .01 265);--card:oklch(22% .045 268);--card-2:oklch(27% .07 268);--primary:oklch(77% .13 230);--primary-foreground:oklch(16% .03 268);--violet:oklch(71% .15 293);--btn-primary:#5b9bff;--accent-blue:#7db1ff;--tag:#9ec3ff;--silver:#c9d8f5;--muted-foreground:oklch(72% .03 265);--nav-muted:#a9b4cc;--subtle:#8a97b6;--border:oklch(30% .05 265);--border-strong:oklch(37% .07 268);--outline:#2b365a;--line:#1c2542;--online:#34d399;--aura-glow:oklch(42% .14 262 / .55);--glow-primary:0 0 15px 0 oklch(77% .13 230);--glow-blue:0 0 14px 0 #7db1ff;--font-display:Sora,Inter,system-ui,sans-serif;--font-sans:Inter,system-ui,sans-serif;--ease:cubic-bezier(.22,1,.36,1);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--background);color:var(--foreground);font:400 16px/1.6 var(--font-sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--accent-blue);text-underline-offset:3px}
+.wrap{max-width:1152px;margin:0 auto;padding:0 24px}
+.eyebrow{font:700 12px/16px var(--font-display);letter-spacing:.18em;text-transform:uppercase;color:var(--primary);margin:0 0 8px}
+.h2{font:700 clamp(28px,3.6vw,40px)/1.1 var(--font-display);letter-spacing:-.02em;margin:0;text-wrap:balance}
+.pill{display:inline-flex;align-items:center;gap:8px;font:500 14px/20px var(--font-sans);padding:6px 16px;border-radius:999px;border:.8px solid var(--outline);background:oklch(22% .045 268 / .6);color:var(--tag)}
+.pill i{width:6px;height:6px;border-radius:50%;background:var(--primary);box-shadow:var(--glow-primary)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 16px/24px var(--font-sans);padding:12px 24px;min-height:48px;border-radius:999px;border:.8px solid var(--outline);background:transparent;color:var(--foreground);cursor:pointer;text-decoration:none;transition:background .3s var(--ease),border-color .3s var(--ease)}
+.btn:hover{border-color:var(--border-strong);background:var(--card)}
+.btn--primary{background:var(--btn-primary);border-color:var(--btn-primary);color:var(--primary-foreground);font-weight:700}
+.btn--primary:hover{background:var(--accent-blue);border-color:var(--accent-blue)}
+.btn--sm{font-size:14px;min-height:44px;padding:10px 20px}
+:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.hdr{position:fixed;inset:0 0 auto;z-index:50;background:oklch(16% .03 268 / .7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:.8px solid var(--border)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--foreground);font:800 20px/28px var(--font-sans);letter-spacing:-.5px}
+.logo b{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--violet));color:var(--primary-foreground);font:800 17px/1 var(--font-display)}
+.logo em{font-style:normal;color:var(--primary)}
+.hdr-prog{display:flex;align-items:center;gap:12px;font:500 14px/20px var(--font-sans);color:var(--nav-muted)}
+.bar{width:140px;height:4px;border-radius:2px;background:var(--outline);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent-blue);box-shadow:var(--glow-blue);transition:width .5s var(--ease)}
+@media (max-width:560px){.bar{width:70px}.hdr-prog .lbl{display:none}}
+</style>
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="marcos., início"><b aria-hidden="true">M</b><span>marcos<em>.</em></span></a>
+    <div class="hdr-prog" aria-live="polite"><span class="lbl">Entrega</span><span class="bar"><i id="barTop"></i></span><span id="pctTop">0%</span></div>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;padding:150px 0 72px;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.aura{position:absolute;width:900px;height:900px;right:-260px;top:-120px;background:radial-gradient(closest-side,var(--aura-glow),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:end}
+.hero h1{font:700 clamp(36px,5vw,56px)/1.05 var(--font-display);letter-spacing:-1.62px;margin:22px 0 0;text-wrap:balance;background:linear-gradient(100deg,var(--foreground) 0%,var(--foreground) 35%,var(--tag) 45%,#e6eeff 50%,var(--accent-blue) 55%,var(--foreground) 65%,var(--foreground) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 6s var(--ease) infinite}
+@keyframes shimmer{0%{background-position:100% 0}60%,100%{background-position:0 0}}
+.hero .lead{font:400 18px/28px var(--font-sans);color:var(--muted-foreground);margin:18px 0 0;max-width:576px}
+.meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin:26px 0 0;padding:0;list-style:none}
+.meta li{display:flex;align-items:center;gap:8px;font:400 14px/20px var(--font-sans);color:var(--nav-muted)}
+.meta svg{color:var(--accent-blue);flex:none}
+.prog{background:var(--card);border:.8px solid var(--border);border-radius:22px;padding:24px}
+.prog .big{font:700 54px/1 var(--font-display);letter-spacing:-1.5px;background:linear-gradient(135deg,var(--primary),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.prog p{margin:8px 0 16px;color:var(--muted-foreground);font-size:14px;line-height:20px}
+.prog .bar{width:100%;height:6px;border-radius:3px}
+.prog-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+.prog small{font:500 13px/18px var(--font-sans);color:var(--subtle)}
+@media (max-width:860px){.hero{padding-top:120px}.hero .wrap{grid-template-columns:1fr}}
+</style>
+<section class="hero" id="topo">
+  <canvas id="sparks" aria-hidden="true"></canvas>
+  <div class="aura" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <span class="pill"><i></i>Guia de entrega</span>
+      <h1>Guia de entrega: site da Próximo Destino Viagens</h1>
+      <p class="lead">O passo a passo para colocar o site no ar no nome do cliente, do primeiro pedido de dados ao treinamento. Siga na ordem: cada etapa depende da anterior.</p>
+      <ul class="meta">
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>9 etapas</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Hospedagem na Hostinger</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Valores de dezembro de 2026</li>
+      </ul>
+    </div>
+    <aside class="prog" aria-label="Progresso da entrega">
+      <p class="eyebrow">Seu progresso</p>
+      <div class="big" id="pctBig">0%</div>
+      <p><span id="cntDone">0</span> de <span id="cntAll">0</span> itens marcados nas listas do guia. As marcações ficam salvas neste navegador.</p>
+      <span class="bar"><i id="barBig"></i></span>
+      <div class="prog-row"><small>Comece pela Visão geral</small><button class="btn btn--sm" id="reset" type="button">Limpar marcações</button></div>
+    </aside>
+  </div>
+</section>
+
+<style>
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;padding-bottom:96px}
+.toc{position:sticky;top:96px;align-self:start;display:flex;flex-direction:column;gap:4px}
+.toc a{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:12px;color:var(--nav-muted);text-decoration:none;font:500 14px/20px var(--font-sans);transition:background .2s,color .2s}
+.toc a span{font:600 13px/18px var(--font-display);color:var(--subtle);min-width:22px}
+.toc a:hover{background:var(--card);color:var(--foreground)}
+.toc a.on{background:var(--card-2);color:var(--foreground)}
+.toc a.on span{color:var(--primary)}
+.toc a.done span{color:var(--online)}
+@media (max-width:960px){.layout{grid-template-columns:1fr}.toc{position:sticky;top:68px;z-index:20;flex-direction:row;overflow-x:auto;gap:6px;padding:10px 0;margin:0 -24px;padding-inline:24px;background:oklch(16% .03 268 / .9);backdrop-filter:blur(10px);scrollbar-width:none}.toc::-webkit-scrollbar{display:none}.toc a{flex:none;border:.8px solid var(--outline);border-radius:999px;padding:8px 14px}}
+.secs{display:flex;flex-direction:column;gap:24px}
+.sec{background:var(--card);border:.8px solid var(--border);border-radius:28px;padding:36px;transition:border-color .3s}
+.sec:target,.sec.cur{border-color:var(--border-strong)}
+.sec-head{margin-bottom:22px}
+.sec-body{max-width:760px}
+.sec-body>p{color:var(--muted-foreground);margin:0 0 14px}
+.sec-body>p b,.sec-body li b{color:var(--foreground)}
+.sec-body h3{font:600 22px/1.3 var(--font-display);margin:30px 0 12px}
+code{font:500 .88em/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--background);border:.8px solid var(--outline);border-radius:6px;padding:1px 6px;color:var(--tag);overflow-wrap:anywhere}
+.nums{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}
+.nums li{display:flex;gap:16px;align-items:flex-start;color:var(--muted-foreground)}
+.nums .n{flex:none;font:700 15px/26px var(--font-display);color:var(--primary);min-width:26px}
+.dots{margin:0 0 16px;padding-left:20px;color:var(--muted-foreground);display:grid;gap:8px}
+.dots li::marker{color:var(--accent-blue)}
+.checks{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
+.checks label{display:flex;gap:14px;align-items:flex-start;padding:12px 14px;border-radius:14px;border:.8px solid var(--border);background:var(--background);cursor:pointer;color:var(--muted-foreground);transition:border-color .2s,background .2s,color .2s}
+.checks label:hover{border-color:var(--border-strong)}
+.checks input{position:absolute;opacity:0;width:1px;height:1px}
+.checks .box{flex:none;width:22px;height:22px;border-radius:7px;border:1.6px solid var(--outline);display:grid;place-items:center;margin-top:1px;transition:background .2s,border-color .2s}
+.checks input:checked+.box{background:var(--btn-primary);border-color:var(--btn-primary)}
+.checks input:checked+.box::after{content:"";width:10px;height:6px;border-left:2.4px solid var(--primary-foreground);border-bottom:2.4px solid var(--primary-foreground);transform:rotate(-45deg) translate(1px,-1px)}
+.checks input:checked~span:last-child{color:var(--subtle);text-decoration:line-through;text-decoration-color:var(--outline)}
+.checks input:focus-visible+.box{outline:2px solid var(--primary);outline-offset:3px}
+.tbl{overflow-x:auto;margin:6px 0 18px;border:.8px solid var(--border);border-radius:16px}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:20px}
+th{text-align:left;font:600 13px/18px var(--font-display);color:var(--primary);background:var(--card-2);padding:12px 16px;white-space:nowrap}
+td{padding:12px 16px;border-top:.8px solid var(--border);color:var(--muted-foreground);vertical-align:top}
+td:first-child{color:var(--foreground);font-weight:600}
+@media (max-width:640px){.sec{padding:24px 20px;border-radius:22px}.tbl{border:0;overflow:visible}table,tbody,tr,td{display:block}thead{display:none}tr{border:.8px solid var(--border);border-radius:14px;margin-bottom:10px;padding:6px 0;background:var(--background)}td{border:0;padding:6px 14px}td::before{content:attr(data-l);display:block;font:600 12px/16px var(--font-display);color:var(--primary);margin-bottom:2px}}
+.ftr{border-top:.8px solid var(--border);padding:28px 0 40px}
+.ftr .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.ftr p{margin:0;font-size:14px;color:var(--subtle)}
+</style>
+<main class="wrap layout">
+  <nav class="toc" id="toc" aria-label="Etapas do guia"><a href="#visao-geral"><span>•</span>Visão geral</a><a href="#1-hospedagem-do-servidor-hostinger"><span>01</span>Hospedagem do servidor (Hostinger)</a><a href="#2-painel-administrativo"><span>02</span>Painel administrativo</a><a href="#3-dominio"><span>03</span>Domínio</a><a href="#4-e-mail-profissional"><span>04</span>E-mail profissional</a><a href="#5-aviso-de-novo-orcamento"><span>05</span>Aviso de novo orçamento</a><a href="#6-google-busca-e-maps"><span>06</span>Google: busca e Maps</a><a href="#7-backup"><span>07</span>Backup</a><a href="#8-tudo-no-nome-do-cliente"><span>08</span>Tudo no nome do cliente</a><a href="#9-treinamento-e-suporte"><span>09</span>Treinamento e suporte</a><a href="#checklist-final-de-entrega"><span>•</span>Checklist final de entrega</a><a href="#fontes"><span>•</span>Fontes</a></nav>
+  <div class="secs">
+<section class="sec reveal" id="visao-geral"><div class="sec-head"><p class="eyebrow">Antes de tudo</p><h2 class="h2">Visão geral</h2></div><div class="sec-body"><p>Tudo começa pela hospedagem do servidor: sem ela não existem formulário funcionando, painel nem aviso de orçamento. Siga as etapas nesta ordem, porque cada uma depende da anterior.</p>
+<ol class="nums"><li><span class="n">01</span><div>Pegar com o cliente os dados e os acessos (lista abaixo)</div></li><li><span class="n">02</span><div>Transferir o GitHub para o cliente e registrar o domínio no nome dele</div></li><li><span class="n">03</span><div>Hospedar o servidor e ligar o domínio</div></li><li><span class="n">04</span><div>Criar a senha do painel e preencher os contatos</div></li><li><span class="n">05</span><div>Configurar o e-mail profissional</div></li><li><span class="n">06</span><div>Ligar o aviso de novo orçamento</div></li><li><span class="n">07</span><div>Cadastrar no Google (busca e Maps)</div></li><li><span class="n">08</span><div>Fazer o primeiro backup</div></li><li><span class="n">09</span><div>Desativar as cópias de demonstração (GitHub Pages e Vercel)</div></li><li><span class="n">10</span><div>Fazer o treinamento</div></li></ol>
+<h3>Custos para o cliente</h3>
+<div class="tbl"><table><thead><tr><th>Item</th><th>Custo aproximado</th><th>Onde</th></tr></thead><tbody><tr><td data-l="Item">Hospedagem (plano Unlimited)</td><td data-l="Custo aproximado">R$ 623,52 por 48 meses (R$ 12,99 por mês, promoção); renova a R$ 64,99 por mês</td><td data-l="Onde"><a href="https://www.hostinger.com/br/nodejs-hosting" target="_blank" rel="noopener">Hostinger</a></td></tr><tr><td data-l="Item">Domínio</td><td data-l="Custo aproximado">Grátis no 1º ano pela Hostinger; ou R$ 40 por ano no Registro.br</td><td data-l="Onde"><a href="https://registro.br/dominio/valores/" target="_blank" rel="noopener">Registro.br</a></td></tr><tr><td data-l="Item">E-mail profissional</td><td data-l="Custo aproximado">Grátis no 1º ano no plano Unlimited</td><td data-l="Onde">Hostinger</td></tr><tr><td data-l="Item">Aviso de orçamento</td><td data-l="Custo aproximado">R$ 0 nos planos gratuitos de Make ou Zapier</td><td data-l="Onde">Make, Zapier</td></tr><tr><td data-l="Item">Perfil no Google e Search Console</td><td data-l="Custo aproximado">R$ 0</td><td data-l="Onde">Google</td></tr></tbody></table></div>
+<p>No primeiro ano, o cliente paga só a hospedagem: cerca de R$ 624 cobrem 4 anos de servidor, certificado e backup. Do segundo ano em diante, entram o domínio e o e-mail. Esses valores são do cliente e não entram no preço do seu trabalho.</p>
+<h3>O que pedir ao cliente antes de começar</h3>
+<ul class="checks"><li><label><input type="checkbox" data-id="c-visao-geral-1"><span class="box" aria-hidden="true"></span><span>WhatsApp, e-mail atual, Instagram e endereço da agência</span></label></li><li><label><input type="checkbox" data-id="c-visao-geral-2"><span class="box" aria-hidden="true"></span><span>CNPJ e número do Cadastur</span></label></li><li><label><input type="checkbox" data-id="c-visao-geral-3"><span class="box" aria-hidden="true"></span><span>Nome do domínio desejado (ex.: proximodestinoviagens.com.br)</span></label></li><li><label><input type="checkbox" data-id="c-visao-geral-4"><span class="box" aria-hidden="true"></span><span>CPF ou CNPJ do titular do domínio</span></label></li><li><label><input type="checkbox" data-id="c-visao-geral-5"><span class="box" aria-hidden="true"></span><span>Forma de pagamento dele para a hospedagem (cartão, Pix ou boleto, conforme o carrinho da Hostinger)</span></label></li><li><label><input type="checkbox" data-id="c-visao-geral-6"><span class="box" aria-hidden="true"></span><span>Fotos da equipe e dos destinos, se tiver</span></label></li><li><label><input type="checkbox" data-id="c-visao-geral-7"><span class="box" aria-hidden="true"></span><span>Confirmação dos serviços que aparecem no site</span></label></li></ul></div></section>
+<section class="sec reveal" id="1-hospedagem-do-servidor-hostinger"><div class="sec-head"><p class="eyebrow">Etapa 01</p><h2 class="h2">Hospedagem do servidor (Hostinger)</h2></div><div class="sec-body"><p>O site precisa rodar no servidor do projeto (<code>server/server.js</code>) para o formulário, o painel e o aviso de orçamento funcionarem. A Vercel e o GitHub Pages servem só a vitrine, sem servidor. A recomendação é a Hostinger, plano <b>Unlimited</b>: ele roda apps Node.js, inclui domínio e e-mail grátis por 1 ano e faz backup diário.</p>
+<div class="tbl"><table><thead><tr><th>Plano Unlimited</th><th>Valor</th></tr></thead><tbody><tr><td data-l="Plano Unlimited">Promoção (contrato de 48 meses)</td><td data-l="Valor">R$ 12,99 por mês, total de R$ 623,52 (até 12 vezes)</td></tr><tr><td data-l="Plano Unlimited">Renovação</td><td data-l="Valor">R$ 64,99 por mês</td></tr><tr><td data-l="Plano Unlimited">Incluso</td><td data-l="Valor">Apps Node.js, domínio grátis por 1 ano, e-mails grátis por 1 ano, backups diários, 50 GB</td></tr></tbody></table></div>
+<p>Valores da <a href="https://www.hostinger.com/br/nodejs-hosting" target="_blank" rel="noopener">página de Node.js da Hostinger</a> em dezembro de 2026, com promoção de Black Friday. Confira o preço final no carrinho. O plano mais barato (Single/Premium) não roda Node.js.</p>
+<p>Compre com o e-mail, o CPF ou CNPJ e o cartão do cliente. Se for transferir o repositório para o GitHub dele (seção 8), faça isso antes, para não precisar reconectar depois.</p>
+<h3>Publicar o site</h3>
+<ol class="nums"><li><span class="n">01</span><div>No hPanel da Hostinger, vá em <b>Sites → Adicionar site → Node.js Web App</b>.</div></li><li><span class="n">02</span><div>Escolha <b>Importar repositório Git</b>, autorize o GitHub e selecione <code>proximo-destino-viagens</code> (<a href="https://www.hostinger.com/support/how-to-deploy-a-nodejs-website-in-hostinger/" target="_blank" rel="noopener">passo a passo da Hostinger</a>).</div></li><li><span class="n">03</span><div>Em framework, escolha <b>Other</b> (ou Express). Comando de início: <code>npm start</code>. Versão do Node: 18 ou mais nova.</div></li><li><span class="n">04</span><div>Em <b>Environment variables</b>, cadastre as variáveis da tabela abaixo. Não cadastre <code>PORT</code>: a Hostinger define sozinha.</div></li><li><span class="n">05</span><div>Clique em <b>Deploy</b> e abra o endereço temporário que a Hostinger mostrar.</div></li><li><span class="n">06</span><div>Teste um pedido de orçamento e veja se ele aparece no painel (seção 2).</div></li></ol>
+<div class="tbl"><table><thead><tr><th>Variável</th><th>Valor</th></tr></thead><tbody><tr><td data-l="Variável"><code>NODE_ENV</code></td><td data-l="Valor"><code>production</code></td></tr><tr><td data-l="Variável"><code>SITE_URL</code></td><td data-l="Valor"><code>https://www.dominiodocliente.com.br</code> (use o endereço temporário até o domínio ficar pronto)</td></tr><tr><td data-l="Variável"><code>ADMIN_USER</code></td><td data-l="Valor">o usuário do painel, ex.: <code>carlos</code></td></tr><tr><td data-l="Variável"><code>ADMIN_PASSWORD_HASH</code></td><td data-l="Valor">o código gerado na seção 2</td></tr><tr><td data-l="Variável"><code>DATA_DIR</code></td><td data-l="Valor">uma pasta fora da pasta do app, ex.: <code>/home/SEU_USUARIO/storage/data</code></td></tr><tr><td data-l="Variável"><code>UPLOADS_DIR</code></td><td data-l="Valor"><code>/home/SEU_USUARIO/storage/uploads</code></td></tr><tr><td data-l="Variável"><code>TRUST_PROXY</code></td><td data-l="Valor"><code>1</code></td></tr><tr><td data-l="Variável"><code>QUOTE_RETENTION_DAYS</code></td><td data-l="Valor"><code>365</code> (dias que os pedidos ficam guardados, por causa da LGPD)</td></tr></tbody></table></div>
+<p><code>SEU_USUARIO</code> é o nome que aparece no começo do caminho, no <b>Gerenciador de arquivos</b> do hPanel (algo como <code>u123456789</code>).</p>
+<h3>Teste obrigatório: pedidos e fotos continuam depois de atualizar</h3>
+<p>A documentação da Hostinger não diz se os arquivos gravados pelo app sobrevivem a uma nova publicação. Por isso os pedidos e as fotos ficam numa pasta fora da pasta do app. Antes de entregar:</p>
+<ul class="checks"><li><label><input type="checkbox" data-id="c-1-hospedagem-do-servidor-hostinger-8"><span class="box" aria-hidden="true"></span><span>Enviar uma foto pelo painel e fazer um pedido de teste</span></label></li><li><label><input type="checkbox" data-id="c-1-hospedagem-do-servidor-hostinger-9"><span class="box" aria-hidden="true"></span><span>Clicar em <b>Settings and redeploy → Redeploy</b></span></label></li><li><label><input type="checkbox" data-id="c-1-hospedagem-do-servidor-hostinger-10"><span class="box" aria-hidden="true"></span><span>Conferir se a foto e o pedido continuam lá</span></label></li></ul>
+<p>Se sumirem, a saída é a VPS da Hostinger, que dá mais trabalho de configurar. Me chame que eu ajudo.</p>
+<p>Cada atualização enviada para a branch <code>main</code> no GitHub pode ser publicada pelo botão <b>Redeploy</b>. Planos web não mantêm tarefas rodando o tempo todo. Isso não atrapalha este site: a limpeza automática dos pedidos antigos roda de novo a cada reinício.</p></div></section>
+<section class="sec reveal" id="2-painel-administrativo"><div class="sec-head"><p class="eyebrow">Etapa 02</p><h2 class="h2">Painel administrativo</h2></div><div class="sec-body"><p>O painel já existe no projeto e fica em <code>seudominio.com.br/admin</code>. Só falta criar a senha. O servidor nunca guarda a senha em si, só um código gerado a partir dela.</p>
+<h3>Criar a senha</h3>
+<ol class="nums"><li><span class="n">01</span><div>No seu computador, instale o <a href="https://nodejs.org" target="_blank" rel="noopener">Node.js</a> (versão 18 ou mais nova).</div></li><li><span class="n">02</span><div>Baixe o projeto: <code>git clone https://github.com/marcostrafego02-stack/proximo-destino-viagens</code></div></li><li><span class="n">03</span><div>Dentro da pasta, rode: <code>npm run hash-password -- 'senha-forte-do-cliente'</code> (mínimo de 10 caracteres).</div></li><li><span class="n">04</span><div>Copie o código que aparecer e cole na variável <code>ADMIN_PASSWORD_HASH</code> da Hostinger (Environment variables).</div></li><li><span class="n">05</span><div>Passe a senha ao cliente pessoalmente ou por um gerenciador de senhas, nunca por mensagem comum. Depois apague do seu computador.</div></li></ol>
+<h3>O que o cliente faz no painel</h3>
+<ul class="dots"><li><b>Solicitações:</b> ver os pedidos de orçamento, mudar o status, anotar observações, exportar planilha (CSV) e apagar um pedido quando o cliente final pedir (LGPD).</li><li><b>Conteúdo:</b> cadastrar e editar destinos, hospedagens, pacotes, promoções, depoimentos e serviços, com envio de fotos (WebP, JPEG ou PNG até 3 MB).</li><li><b>Contatos e configurações:</b> WhatsApp, e-mail, Instagram, endereço, CNPJ, Cadastur e a marcação de que os textos legais foram revisados.</li><li><b>Indicadores:</b> acessos à página inicial, número de pedidos e conversão.</li></ul>
+<p>O acesso expira depois de 8 horas, e há limite de tentativas de login. Assim que a senha funcionar, preencha os contatos que o cliente mandou: eles aparecem no site na hora.</p></div></section>
+<section class="sec reveal" id="3-dominio"><div class="sec-head"><p class="eyebrow">Etapa 03</p><h2 class="h2">Domínio</h2></div><div class="sec-body"><p>Com a Hostinger, o domínio e o certificado (cadeado HTTPS) ficam no mesmo painel, sem precisar de Cloudflare. O domínio fica sempre no nome do cliente, nunca no seu.</p>
+<h3>Opção A: domínio grátis da Hostinger (mais simples)</h3>
+<ol class="nums"><li><span class="n">01</span><div>Na compra do plano Unlimited, use o cupom de domínio grátis por 1 ano e registre o nome desejado, com os dados do cliente.</div></li><li><span class="n">02</span><div>Confira no carrinho se a terminação .com.br entra no domínio grátis. Se não entrar, use a opção B.</div></li><li><span class="n">03</span><div>A Hostinger já deixa o domínio apontado para a conta.</div></li></ol>
+<p>Do segundo ano em diante, o domínio passa a ser cobrado pela Hostinger.</p>
+<h3>Opção B: registrar no Registro.br</h3>
+<ol class="nums"><li><span class="n">01</span><div>Em <a href="https://registro.br" target="_blank" rel="noopener">registro.br</a>, registre o nome no CPF ou CNPJ do cliente por R$ 40 por ano (<a href="https://registro.br/dominio/valores/" target="_blank" rel="noopener">valores</a>).</div></li><li><span class="n">02</span><div>No hPanel da Hostinger, abra o domínio e anote os dois servidores DNS (nameservers) que ela indicar.</div></li><li><span class="n">03</span><div>No Registro.br, abra o domínio, vá em <b>DNS → Alterar servidores DNS</b> e cole os dois.</div></li><li><span class="n">04</span><div>Espere a mudança se espalhar. Costuma levar de minutos a algumas horas.</div></li></ol>
+<h3>Ligar o domínio ao site</h3>
+<ol class="nums"><li><span class="n">01</span><div>No painel do site Node.js no hPanel, conecte o domínio (com e sem "www").</div></li><li><span class="n">02</span><div>Espere o certificado SSL ficar ativo. A Hostinger instala sozinha.</div></li><li><span class="n">03</span><div>Abra o site pelo domínio e confira o cadeado.</div></li><li><span class="n">04</span><div>Atualize a variável <code>SITE_URL</code> no hPanel para o domínio definitivo e clique em <b>Redeploy</b>.</div></li></ol></div></section>
+<section class="sec reveal" id="4-e-mail-profissional"><div class="sec-head"><p class="eyebrow">Etapa 04</p><h2 class="h2">E-mail profissional</h2></div><div class="sec-body"><p>O plano Unlimited inclui contas de e-mail ilimitadas por site, grátis por 1 ano (<a href="https://www.hostinger.com/br/hospedagem-de-sites" target="_blank" rel="noopener">planos da Hostinger</a>). Com isso, um endereço como contato@dominiodocliente.com.br sai sem custo extra no primeiro ano. Do segundo ano em diante, o e-mail passa a ser cobrado: confira o valor no hPanel antes de renovar.</p>
+<h3>Configurar</h3>
+<ol class="nums"><li><span class="n">01</span><div>No hPanel, vá em <b>E-mails</b> e ative o e-mail grátis para o domínio do cliente.</div></li><li><span class="n">02</span><div>Crie a conta contato@ (e outras, se ele quiser, como carlos@ e thais@).</div></li><li><span class="n">03</span><div>Se o domínio usa os servidores DNS da Hostinger (seção 3), os registros de e-mail (MX, SPF e DKIM) são criados sozinhos. Confira na tela de configuração do e-mail se todos aparecem como ativos. Sem eles, os e-mails caem no spam.</div></li><li><span class="n">04</span><div>Teste: mande um e-mail de um Gmail para contato@ e responda de volta.</div></li><li><span class="n">05</span><div>Mostre ao cliente como ler os e-mails pelo webmail da Hostinger e como configurar no celular.</div></li><li><span class="n">06</span><div>Coloque o novo e-mail no painel do site (Contatos).</div></li></ol>
+<p>Se o cliente preferir usar o Gmail, o Google Workspace funciona com o mesmo domínio, mas é pago: de R$ 40,90 a R$ 49 por conta, por mês (<a href="https://workspace.google.com/lp/business/?hl=pt-br" target="_blank" rel="noopener">planos do Google</a>).</p></div></section>
+<section class="sec reveal" id="5-aviso-de-novo-orcamento"><div class="sec-head"><p class="eyebrow">Etapa 05</p><h2 class="h2">Aviso de novo orçamento</h2></div><div class="sec-body"><p>O servidor já sabe avisar: a cada pedido, ele envia um aviso para o endereço da variável <code>NOTIFY_WEBHOOK_URL</code>. Você só precisa criar esse endereço num serviço de automação (Make ou Zapier, que têm plano gratuito) e dizer o que fazer com o aviso.</p>
+<p>O aviso traz o protocolo, o nome do cliente final, o tipo de serviço e o destino. Telefone e e-mail do cliente final ficam só no painel, de propósito, para proteger os dados.</p>
+<h3>Aviso por e-mail (o mais simples)</h3>
+<ol class="nums"><li><span class="n">01</span><div>No <a href="https://www.make.com" target="_blank" rel="noopener">Make</a>, crie um cenário com o gatilho <b>Webhooks → Custom webhook</b>. Ele gera um endereço (URL).</div></li><li><span class="n">02</span><div>Copie esse endereço para a variável <code>NOTIFY_WEBHOOK_URL</code> no hPanel da Hostinger (Environment variables) e clique em Redeploy.</div></li><li><span class="n">03</span><div>Faça um pedido de teste no site para o Make "aprender" o formato do aviso.</div></li><li><span class="n">04</span><div>Adicione a ação <b>Email → Send an email</b> (ou Gmail) para o e-mail da agência, com um texto como: "Novo pedido {protocolo}: {nome} quer {servico} para {destino}. Veja no painel."</div></li><li><span class="n">05</span><div>Ative o cenário e faça mais um pedido de teste.</div></li></ol>
+<p>No Zapier o caminho é o mesmo: gatilho <b>Webhooks by Zapier → Catch Hook</b> e ação de e-mail.</p>
+<h3>Aviso por WhatsApp</h3>
+<p>Mandar mensagem automática no WhatsApp exige a API oficial do WhatsApp Business (da Meta), com cadastro da empresa e número próprio. É mais trabalhoso. Para começar, o e-mail resolve: o celular do cliente avisa quando chega.</p>
+<p>Se quiser mais segurança, crie também a variável <code>NOTIFY_WEBHOOK_TOKEN</code> com uma senha longa: o servidor passa a enviá-la junto, e o Make pode recusar avisos sem ela.</p></div></section>
+<section class="sec reveal" id="6-google-busca-e-maps"><div class="sec-head"><p class="eyebrow">Etapa 06</p><h2 class="h2">Google: busca e Maps</h2></div><div class="sec-body"><p>São duas coisas diferentes e gratuitas: o Search Console faz o site aparecer na busca, e o Perfil da Empresa coloca a agência no Maps e no quadro ao lado dos resultados.</p>
+<h3>Search Console (busca)</h3>
+<ol class="nums"><li><span class="n">01</span><div>Entre em <a href="https://search.google.com/search-console" target="_blank" rel="noopener">search.google.com/search-console</a> com a conta Google do cliente.</div></li><li><span class="n">02</span><div>Adicione uma propriedade do tipo <b>Domínio</b> com <code>dominiodocliente.com.br</code>.</div></li><li><span class="n">03</span><div>O Google mostra um registro TXT: crie no DNS do domínio, no hPanel da Hostinger, e clique em verificar.</div></li><li><span class="n">04</span><div>Em <b>Sitemaps</b>, envie <code>https://www.dominiodocliente.com.br/sitemap.xml</code>. O servidor gera esse arquivo sozinho a partir da variável <code>SITE_URL</code>.</div></li><li><span class="n">05</span><div>Em <b>Inspeção de URL</b>, peça a indexação da página inicial.</div></li></ol>
+<p>O site usa endereços com <code>#</code> (ex.: <code>/#destino-paris</code>). O Google trata tudo como uma página só, então só a página inicial deve aparecer na busca. Páginas separadas por destino ficam para uma fase 2.</p>
+<h3>Prévia do link no WhatsApp</h3>
+<p>A imagem que aparece quando alguém compartilha o link está com endereço relativo (<code>img/og-image.jpg</code>). Quando o domínio estiver pronto, ela precisa virar endereço completo (<code>https://www.dominiodocliente.com.br/img/og-image.jpg</code>) no <code>index.html</code>. É uma linha: me peça e eu faço.</p>
+<h3>Perfil da Empresa no Google (Maps)</h3>
+<ol class="nums"><li><span class="n">01</span><div>Entre em <a href="https://business.google.com" target="_blank" rel="noopener">business.google.com</a> com a conta Google do cliente.</div></li><li><span class="n">02</span><div>Cadastre o nome, a categoria ("Agência de viagens"), o endereço ou a área atendida, o telefone e o site.</div></li><li><span class="n">03</span><div>Conclua a verificação que o Google pedir (pode ser vídeo, ligação ou outro método). Só o dono do negócio deve fazer essa etapa.</div></li><li><span class="n">04</span><div>Adicione fotos reais, horário de atendimento e uma descrição curta.</div></li><li><span class="n">05</span><div>Peça aos primeiros clientes que deixem uma avaliação. Nunca escreva avaliações por eles.</div></li></ol></div></section>
+<section class="sec reveal" id="7-backup"><div class="sec-head"><p class="eyebrow">Etapa 07</p><h2 class="h2">Backup</h2></div><div class="sec-body"><p>Tudo o que muda no site fica na pasta <code>storage</code> definida na seção 1: os pedidos de orçamento e o conteúdo editado no painel (<code>data/db.json</code>) e as fotos enviadas (<code>uploads/</code>). O código já tem cópia no GitHub.</p>
+<h3>Cópia automática na Hostinger</h3>
+<p>O plano Unlimited inclui backups diários e recuperação simples de dados (<a href="https://www.hostinger.com/br/hospedagem-de-sites" target="_blank" rel="noopener">planos da Hostinger</a>).</p>
+<ol class="nums"><li><span class="n">01</span><div>No hPanel, abra <b>Arquivos → Backups</b> e confira se os backups diários estão aparecendo.</div></li><li><span class="n">02</span><div>Confira se a pasta <code>storage</code> aparece dentro do backup de arquivos. Se não aparecer, faça a cópia manual abaixo com mais frequência.</div></li><li><span class="n">03</span><div>Para restaurar, escolha o backup pela data nessa mesma tela e siga a opção de restauração.</div></li></ol>
+<h3>Cópia manual (toda semana)</h3>
+<ul class="checks"><li><label><input type="checkbox" data-id="c-7-backup-11"><span class="box" aria-hidden="true"></span><span>No painel, em <b>Solicitações</b>, exportar a planilha (CSV) e guardar numa pasta do Google Drive do cliente</span></label></li><li><label><input type="checkbox" data-id="c-7-backup-12"><span class="box" aria-hidden="true"></span><span>Guardar os originais das fotos novas nessa mesma pasta</span></label></li></ul>
+<p>Cuidado com a LGPD: a planilha tem nome, telefone e e-mail de clientes. Ela fica só na conta do cliente, nunca no seu computador ou WhatsApp.</p></div></section>
+<section class="sec reveal" id="8-tudo-no-nome-do-cliente"><div class="sec-head"><p class="eyebrow">Etapa 08</p><h2 class="h2">Tudo no nome do cliente</h2></div><div class="sec-body"><p>Na entrega, toda conta fica no e-mail e no CPF ou CNPJ do cliente, e você continua com acesso só como colaborador. Assim ele não fica preso a você, e você não responde por contas que não são suas.</p>
+<div class="tbl"><table><thead><tr><th>Conta</th><th>Em nome de quem</th><th>Como passar</th></tr></thead><tbody><tr><td data-l="Conta">GitHub (código)</td><td data-l="Em nome de quem">Cliente</td><td data-l="Como passar">No repositório, <b>Settings → General → Danger Zone → Transfer ownership</b> para a conta GitHub dele. Depois peça que ele te adicione como colaborador.</td></tr><tr><td data-l="Conta">Hostinger (servidor, domínio e e-mail)</td><td data-l="Em nome de quem">Cliente desde o início</td><td data-l="Como passar">Compre com o e-mail, o CPF ou CNPJ e a forma de pagamento dele. Para você continuar ajudando, peça acesso de colaborador ao hPanel.</td></tr><tr><td data-l="Conta">Registro.br (só se usar a opção B do domínio)</td><td data-l="Em nome de quem">Cliente desde o início</td><td data-l="Como passar">Titular sempre ele.</td></tr><tr><td data-l="Conta">Google (Search Console e Perfil)</td><td data-l="Em nome de quem">Cliente</td><td data-l="Como passar">Use a conta Google dele e peça acesso de gerente para você.</td></tr><tr><td data-l="Conta">Make ou Zapier (aviso)</td><td data-l="Em nome de quem">Cliente</td><td data-l="Como passar">Crie com o e-mail dele.</td></tr><tr><td data-l="Conta">Senha do painel</td><td data-l="Em nome de quem">Só o cliente</td><td data-l="Como passar">Entregue pessoalmente e peça que ele guarde num gerenciador de senhas.</td></tr></tbody></table></div>
+<p>Transfira o GitHub antes de publicar na Hostinger (seção 1), para o site já nascer ligado ao repositório dele.</p>
+<p>Quando o domínio estiver funcionando, desative as cópias de demonstração: o GitHub Pages (<b>Settings → Pages</b>) e o projeto na Vercel. Elas não têm formulário funcionando e podem confundir quem encontrar o link antigo.</p></div></section>
+<section class="sec reveal" id="9-treinamento-e-suporte"><div class="sec-head"><p class="eyebrow">Etapa 09</p><h2 class="h2">Treinamento e suporte</h2></div><div class="sec-body"><p>Uma chamada de cerca de 40 minutos, com a tela compartilhada, basta para o cliente usar o painel sozinho. Grave a chamada (com a permissão dele) e mande o vídeo depois.</p>
+<h3>Roteiro da chamada</h3>
+<ol class="nums"><li><span class="n">01</span><div>Entrar no painel em <code>/admin</code> e sair (5 min)</div></li><li><span class="n">02</span><div>Ver um pedido de orçamento, mudar o status e anotar uma observação (10 min)</div></li><li><span class="n">03</span><div>Exportar a planilha de pedidos e apagar um pedido a pedido do cliente final, por causa da LGPD (5 min)</div></li><li><span class="n">04</span><div>Cadastrar um destino com foto e editar um pacote (10 min)</div></li><li><span class="n">05</span><div>Atualizar um contato e ver a mudança no site (5 min)</div></li><li><span class="n">06</span><div>Onde chega o aviso de novo orçamento e o que fazer com ele (5 min)</div></li></ol>
+<h3>Combinado de suporte</h3>
+<p>Deixe por escrito, antes de fechar:</p>
+<ul class="dots"><li><b>Prazo:</b> quantos meses de suporte estão inclusos.</li><li><b>O que entra:</b> dúvidas, correções de erro e pequenos ajustes de texto ou foto.</li><li><b>O que não entra:</b> páginas ou funções novas, que viram um orçamento à parte.</li><li><b>Como pedir:</b> por qual canal (ex.: WhatsApp) e em quanto tempo você responde.</li><li><b>Custos dele:</b> domínio, hospedagem e e-mail são pagos direto pelo cliente.</li></ul></div></section>
+<section class="sec reveal" id="checklist-final-de-entrega"><div class="sec-head"><p class="eyebrow">Para fechar</p><h2 class="h2">Checklist final de entrega</h2></div><div class="sec-body"><ul class="checks"><li><label><input type="checkbox" data-id="c-checklist-final-de-entrega-13"><span class="box" aria-hidden="true"></span><span>Site abre no domínio com e sem "www", com cadeado (HTTPS)</span></label></li><li><label><input type="checkbox" data-id="c-checklist-final-de-entrega-14"><span class="box" aria-hidden="true"></span><span>Contatos, CNPJ e Cadastur preenchidos no painel e aparecendo no site</span></label></li><li><label><input type="checkbox" data-id="c-checklist-final-de-entrega-15"><span class="box" aria-hidden="true"></span><span>Pedido de orçamento de teste aparece no painel</span></label></li><li><label><input type="checkbox" data-id="c-checklist-final-de-entrega-16"><span class="box" aria-hidden="true"></span><span>Aviso do pedido de teste chegou no e-mail da agência</span></label></li><li><label><input type="checkbox" data-id="c-checklist-final-de-entrega-17"><span class="box" aria-hidden="true"></span><span>Foto enviada pelo painel continua no site depois de uma atualização (prova de que a pasta storage está certa)</span></label></li><li><label><input type="checkbox" data-id="c-checklist-final-de-entrega-18"><span class="box" aria-hidden="true"></span><span>E-mail profissional envia e recebe sem cair no spam</span></label></li><li><label><input type="checkbox" data-id="c-checklist-final-de-entrega-19"><span class="box" aria-hidden="true"></span><span>Sitemap enviado no Search Console</span></label></li><li><label><input type="checkbox" data-id="c-checklist-final-de-entrega-20"><span class="box" aria-hidden="true"></span><span>Perfil da Empresa no Google criado e em verificação</span></label></li><li><label><input type="checkbox" data-id="c-checklist-final-de-entrega-21"><span class="box" aria-hidden="true"></span><span>Imagem da prévia do link ajustada para o domínio</span></label></li><li><label><input type="checkbox" data-id="c-checklist-final-de-entrega-22"><span class="box" aria-hidden="true"></span><span>Backup automático ligado ou primeira cópia manual feita</span></label></li><li><label><input type="checkbox" data-id="c-checklist-final-de-entrega-23"><span class="box" aria-hidden="true"></span><span>Textos de privacidade e termos revisados por advogado e marcados como "revisados" no painel</span></label></li><li><label><input type="checkbox" data-id="c-checklist-final-de-entrega-24"><span class="box" aria-hidden="true"></span><span>Fotos de IA trocadas por fotos reais ou licenciadas, pelo menos no início e nos destaques</span></label></li><li><label><input type="checkbox" data-id="c-checklist-final-de-entrega-25"><span class="box" aria-hidden="true"></span><span>Todas as contas no nome do cliente, e você só como colaborador</span></label></li><li><label><input type="checkbox" data-id="c-checklist-final-de-entrega-26"><span class="box" aria-hidden="true"></span><span>GitHub Pages e Vercel desativados</span></label></li><li><label><input type="checkbox" data-id="c-checklist-final-de-entrega-27"><span class="box" aria-hidden="true"></span><span>Treinamento feito e vídeo enviado</span></label></li><li><label><input type="checkbox" data-id="c-checklist-final-de-entrega-28"><span class="box" aria-hidden="true"></span><span>Combinado de suporte por escrito</span></label></li></ul></div></section>
+<section class="sec reveal" id="fontes"><div class="sec-head"><p class="eyebrow">Referências</p><h2 class="h2">Fontes</h2></div><div class="sec-body"><ul class="dots"><li><a href="https://www.hostinger.com/br/nodejs-hosting" target="_blank" rel="noopener">Hostinger: hospedagem Node.js</a></li><li><a href="https://www.hostinger.com/br/hospedagem-de-sites" target="_blank" rel="noopener">Hostinger: planos de hospedagem</a></li><li><a href="https://www.hostinger.com/support/how-to-deploy-a-nodejs-website-in-hostinger/" target="_blank" rel="noopener">Hostinger: como publicar um app Node.js</a></li><li><a href="https://www.hostinger.com/support/hostinger-node-js-limits-for-web-and-cloud-plans/" target="_blank" rel="noopener">Hostinger: limites do Node.js</a></li><li><a href="https://registro.br/dominio/valores/" target="_blank" rel="noopener">Registro.br: valores</a></li><li><a href="https://workspace.google.com/lp/business/?hl=pt-br" target="_blank" rel="noopener">Google Workspace: planos</a></li></ul></div></section>
+
+  </div>
+</main>
+<footer class="ftr">
+  <div class="wrap">
+    <a class="logo" href="#topo"><b aria-hidden="true">M</b><span>marcos<em>.</em></span></a>
+    <p>Guia de entrega · valores e passos conferidos em dezembro de 2026</p>
+  </div>
+</footer>
+
+<script>
+{
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* marcações salvas no navegador */
+const KEY = "marcos-guia-entrega";
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { saved = {}; }
+const boxes = [...document.querySelectorAll('.checks input[type=checkbox]')];
+const secs = [...document.querySelectorAll('.sec')];
+const tocLinks = [...document.querySelectorAll('#toc a')];
+function update() {
+  const done = boxes.filter(b => b.checked).length, all = boxes.length, pct = all ? Math.round(done / all * 100) : 0;
+  document.getElementById("cntDone").textContent = done;
+  document.getElementById("cntAll").textContent = all;
+  document.getElementById("pctBig").textContent = pct + "%";
+  document.getElementById("pctTop").textContent = pct + "%";
+  document.getElementById("barBig").style.width = pct + "%";
+  document.getElementById("barTop").style.width = pct + "%";
+  secs.forEach((s, i) => { const bs = [...s.querySelectorAll('.checks input')]; const a = tocLinks[i]; if (a) a.classList.toggle("done", bs.length > 0 && bs.every(b => b.checked)); });
+}
+boxes.forEach(b => {
+  b.checked = !!saved[b.dataset.id];
+  b.addEventListener("change", () => { saved[b.dataset.id] = b.checked; try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} update(); });
+});
+document.getElementById("reset").addEventListener("click", () => { boxes.forEach(b => b.checked = false); saved = {}; try { localStorage.removeItem(KEY); } catch (e) {} update(); });
+update();
+
+/* etapa atual no índice */
+const spy = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { const i = secs.indexOf(en.target); tocLinks.forEach((a, j) => a.classList.toggle("on", j === i)); const a = tocLinks[i]; if (a && a.parentElement.scrollWidth > a.parentElement.clientWidth) a.parentElement.scrollTo({ left: a.offsetLeft - 24, behavior: reduced ? "auto" : "smooth" }); } }), { rootMargin: "-40% 0px -55% 0px" });
+secs.forEach(s => spy.observe(s));
+
+/* entradas suaves */
+const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: .05 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+/* partículas de luz */
+const cv = document.getElementById("sparks"), cx = cv.getContext("2d");
+let W = 0, H = 0, P = [];
+function size() {
+  const r = devicePixelRatio || 1; W = cv.clientWidth; H = cv.clientHeight;
+  cv.width = W * r; cv.height = H * r; cx.setTransform(r, 0, 0, r, 0, 0);
+  const n = Math.round(Math.min(70, W * H / 12000));
+  P = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.6 + .4, v: Math.random() * .22 + .05, a: Math.random() * 6.3, c: Math.random() < .2 }));
+}
+function draw(t) {
+  cx.clearRect(0, 0, W, H);
+  for (const p of P) {
+    if (!reduced) { p.y -= p.v; if (p.y < -5) { p.y = H + 5; p.x = Math.random() * W; } }
+    const tw = .45 + .55 * Math.abs(Math.sin(t / 1400 + p.a));
+    cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7);
+    cx.fillStyle = p.c ? `rgba(167,139,250,${tw})` : `rgba(140,205,255,${tw})`;
+    cx.shadowColor = cx.fillStyle; cx.shadowBlur = p.r * 8; cx.fill();
+  }
+  if (!reduced) requestAnimationFrame(draw);
+}
+const ro = new ResizeObserver(() => { size(); if (reduced) draw(0); }); ro.observe(cv);
+size(); requestAnimationFrame(draw);
+}
+</script>
+</body>
+</html>
